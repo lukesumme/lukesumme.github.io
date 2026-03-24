@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUM EHS LLC — Federal Supply. Precision. Delivered.</title>
+  <meta name="description" content="SUM EHS LLC is a SAM-registered federal supplier specializing in environmental, health, and safety products and services." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --charcoal:    #1a1a1a;
+      --ink:         #0f0f0f;
+      --ink-mid:     #2a2421;
+      --amber:       #c8922a;
+      --amber-light: #e8b04a;
+      --amber-pale:  #f5d68a;
+      --cream:       #f0ebe0;
+      --cream-dim:   #c8bfae;
+      --ghost:       rgba(200, 146, 42, 0.06);
+      --border:      rgba(200, 146, 42, 0.18);
+      --border-dim:  rgba(200, 146, 42, 0.08);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-mono:    'DM Mono', 'Courier New', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.7;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* ─── Custom Cursor ─────────────────────────────────────────── */
+    #cursor-dot {
+      position: fixed;
+      top: 0; left: 0;
+      width: 8px; height: 8px;
+      background: var(--amber);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: background 0.2s;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      width: 32px; height: 32px;
+      border: 1.5px solid var(--amber);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      opacity: 0.5;
+      transition: opacity 0.3s;
+    }
+
+    a, button, [data-hover] { cursor: none; }
+
+    body:hover #cursor-ring { opacity: 0.7; }
+
+    /* ─── Nav ───────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+      background: rgba(15, 15, 15, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dim);
+    }
+
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--amber);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--amber); }
+
+    /* ─── Hero ──────────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 3rem;
+      overflow: hidden;
+    }
+
+    /* Blueprint grid */
+    .blueprint-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200, 146, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200, 146, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(rgba(200, 146, 42, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200, 146, 42, 0.015) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+      pointer-events: none;
+    }
+
+    /* Radial vignette over grid */
+    .blueprint-grid::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 70% at 50% 50%, transparent 30%, var(--ink) 100%);
+    }
+
+    /* Corner marks */
+    .corner {
+      position: absolute;
+      width: 24px; height: 24px;
+      border-color: var(--amber);
+      border-style: solid;
+      opacity: 0.3;
+    }
+    .corner-tl { top: 5rem; left: 2rem; border-width: 1px 0 0 1px; }
+    .corner-tr { top: 5rem; right: 2rem; border-width: 1px 1px 0 0; }
+    .corner-bl { bottom: 2rem; left: 2rem; border-width: 0 0 1px 1px; }
+    .corner-br { bottom: 2rem; right: 2rem; border-width: 0 1px 1px 0; }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 1px;
+      background: var(--amber);
+      opacity: 0.6;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8vw, 8rem);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+      margin-bottom: 2rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--amber-light);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cream-dim);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    /* Status bar */
+    .hero-status {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .sam-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber-light);
+      background: rgba(200, 146, 42, 0.06);
+    }
+
+    .pulse-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      flex-shrink: 0;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.4); }
+      50% { opacity: 0.8; box-shadow: 0 0 0 5px rgba(74, 222, 128, 0); }
+    }
+
+    .uei-display {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--cream-dim);
+    }
+
+    .uei-display span {
+      color: var(--amber);
+      letter-spacing: 0.2em;
+    }
+
+    /* Hero fade-in animation */
+    .hero-inner > * {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-eyebrow  { animation-delay: 0.1s; }
+    .hero-title    { animation-delay: 0.25s; }
+    .hero-subtitle { animation-delay: 0.4s; }
+    .hero-status   { animation-delay: 0.55s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 3rem;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      opacity: 0.5;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      display: inline-block;
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--amber), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.8; }
+    }
+
+    /* ─── Section Base ──────────────────────────────────────────── */
+    section {
+      padding: 7rem 3rem;
+      position: relative;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+      border-bottom: 1px solid var(--border-dim);
+      padding-bottom: 1.5rem;
+    }
+
+    .section-number {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--amber);
+      opacity: 0.7;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      letter-spacing: 0.01em;
+      color: var(--cream);
+      flex: 1;
+    }
+
+    .section-rule {
+      width: 40px; height: 1px;
+      background: var(--amber);
+      opacity: 0.3;
+    }
+
+    /* ─── 01 Core Capabilities ──────────────────────────────────── */
+    #capabilities {
+      background: var(--charcoal);
+    }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border-dim);
+    }
+
+    .cap-cell {
+      position: relative;
+      background: var(--charcoal);
+      padding: 2.5rem 2rem 2rem;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .cap-cell:hover {
+      background: var(--ink-mid);
+    }
+
+    .cap-ghost {
+      position: absolute;
+      top: -0.5rem;
+      right: 1rem;
+      font-family: var(--font-display);
+      font-size: 6rem;
+      font-weight: 700;
+      color: var(--amber);
+      opacity: 0.04;
+      line-height: 1;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .cap-cell:hover .cap-ghost { opacity: 0.08; }
+
+    .cap-tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      opacity: 0.7;
+      margin-bottom: 0.75rem;
+    }
+
+    .cap-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .cap-desc {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--cream-dim);
+      line-height: 1.75;
+    }
+
+    /* ─── 02 Target Agencies ────────────────────────────────────── */
+    #agencies {
+      background: var(--ink);
+    }
+
+    .agencies-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .agencies-intro {
+      position: sticky;
+      top: 6rem;
+    }
+
+    .agencies-intro p {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--cream-dim);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+
+    .agencies-intro-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      opacity: 0.6;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .agency-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .agency-row {
+      display: grid;
+      grid-template-columns: 200px 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--ghost);
+      border-left: 2px solid transparent;
+      transition: all 0.25s;
+    }
+
+    .agency-row:hover {
+      border-left-color: var(--amber);
+      background: rgba(200, 146, 42, 0.08);
+    }
+
+    .agency-acronym {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--amber-light);
+      text-transform: uppercase;
+    }
+
+    .agency-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--cream);
+    }
+
+    .agency-type {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--cream-dim);
+      opacity: 0.6;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ─── 03 Credentials ────────────────────────────────────────── */
+    #credentials {
+      background: var(--charcoal);
+    }
+
+    .cred-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+    }
+
+    .cred-table thead tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cred-table th {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      opacity: 0.7;
+      padding: 0 1.5rem 1rem 0;
+      text-align: left;
+      font-weight: 400;
+    }
+
+    .cred-table th:first-child { padding-left: 0; }
+
+    .cred-table tbody tr {
+      border-bottom: 1px solid var(--border-dim);
+      transition: background 0.2s;
+    }
+
+    .cred-table tbody tr:hover {
+      background: var(--ghost);
+    }
+
+    .cred-table td {
+      padding: 1.1rem 1.5rem 1.1rem 0;
+      vertical-align: top;
+      font-size: 12px;
+    }
+
+    .cred-table td:first-child { padding-left: 0; }
+
+    .cred-field {
+      color: var(--cream-dim);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .cred-value {
+      color: var(--cream);
+    }
+
+    .cred-value.highlight {
+      color: var(--amber-light);
+    }
+
+    .cred-note {
+      color: var(--cream-dim);
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    .cred-badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      color: #4ade80;
+      margin-left: 0.75rem;
+    }
+
+    /* ─── 04 Contact ────────────────────────────────────────────── */
+    #contact {
+      background: var(--ink);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-statement {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.8rem);
+      font-weight: 300;
+      line-height: 1.3;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-statement em {
+      font-style: italic;
+      color: var(--amber-light);
+    }
+
+    .contact-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--cream-dim);
+      line-height: 1.85;
+    }
+
+    .contact-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+    }
+
+    .contact-table tr {
+      border-bottom: 1px solid var(--border-dim);
+    }
+
+    .contact-table td {
+      padding: 1.1rem 0;
+      font-size: 12px;
+      vertical-align: top;
+    }
+
+    .contact-table td:first-child {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      opacity: 0.7;
+      width: 110px;
+      padding-right: 1rem;
+    }
+
+    .contact-table td:last-child {
+      color: var(--cream);
+    }
+
+    .contact-table a {
+      color: var(--amber-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-table a:hover {
+      color: var(--amber-pale);
+    }
+
+    /* ─── Footer ────────────────────────────────────────────────── */
+    footer {
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--border-dim);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--ink);
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--cream-dim);
+      opacity: 0.5;
+    }
+
+    .footer-mark {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      opacity: 0.4;
+    }
+
+    /* ─── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      section { padding: 5rem 1.5rem; }
+      #hero { padding: 0 1.5rem; }
+      .corner-tr, .corner-tl, .corner-bl, .corner-br { display: none; }
+      .cap-grid { grid-template-columns: 1fr; }
+      .agencies-layout { grid-template-columns: 1fr; }
+      .agencies-intro { position: static; }
+      .agency-row { grid-template-columns: 1fr; gap: 0.25rem; }
+      .agency-type { display: none; }
+      .contact-layout { grid-template-columns: 1fr; gap: 2rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero-title { font-size: 2.8rem; }
+      .cred-table th:nth-child(3),
+      .cred-table td:nth-child(3) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Nav -->
+  <nav>
+    <a class="nav-logo" href="#hero">SUM EHS LLC</a>
+    <ul class="nav-links">
+      <li><a href="#capabilities">01 Capabilities</a></li>
+      <li><a href="#agencies">02 Agencies</a></li>
+      <li><a href="#credentials">03 Credentials</a></li>
+      <li><a href="#contact">04 Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Hero ───────────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="blueprint-grid"></div>
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <div class="hero-inner">
+      <div class="hero-eyebrow">SUM EHS LLC — Federal Supplier</div>
+
+      <h1 class="hero-title">
+        Federal Supply.<br />
+        <em>Precision.</em><br />
+        Delivered.
+      </h1>
+
+      <p class="hero-subtitle">
+        Registered federal supplier specializing in environmental, health, and safety
+        products and services. Purpose-built for government procurement cycles.
+      </p>
+
+      <div class="hero-status">
+        <div class="sam-badge">
+          <div class="pulse-dot"></div>
+          SAM Registered &mdash; Active
+        </div>
+        <div class="uei-display">
+          UEI &nbsp;<span>N15KZXQ48AD3</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- ── 01 Core Capabilities ───────────────────────────────────── -->
+  <section id="capabilities">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <h2 class="section-title">Core Capabilities</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="cap-grid">
+
+      <div class="cap-cell">
+        <span class="cap-ghost">1</span>
+        <div class="cap-tag">PSC / NAICS Aligned</div>
+        <div class="cap-name">EHS Product Supply</div>
+        <p class="cap-desc">
+          Respiratory protection, PPE, hazmat containment, spill response, and
+          safety consumables sourced and delivered to spec for government
+          facilities and field operations.
+        </p>
+      </div>
+
+      <div class="cap-cell">
+        <span class="cap-ghost">2</span>
+        <div class="cap-tag">Compliance Services</div>
+        <div class="cap-name">Regulatory &amp; OSHA Compliance</div>
+        <p class="cap-desc">
+          Hazard communication programs, OSHA recordkeeping support, written
+          safety plan development, and compliance gap analysis for federal
+          contractors and agencies.
+        </p>
+      </div>
+
+      <div class="cap-cell">
+        <span class="cap-ghost">3</span>
+        <div class="cap-tag">Training &amp; Instruction</div>
+        <div class="cap-name">Federal EHS Training</div>
+        <p class="cap-desc">
+          HAZWOPER, confined space, lockout/tagout, and site-specific safety
+          training developed and delivered in alignment with federal contract
+          requirements and applicable regulations.
+        </p>
+      </div>
+
+      <div class="cap-cell">
+        <span class="cap-ghost">4</span>
+        <div class="cap-tag">Environmental</div>
+        <div class="cap-name">Environmental Supply &amp; Support</div>
+        <p class="cap-desc">
+          Spill kits, absorbents, containment systems, and environmental
+          monitoring supplies for industrial, federal, and remediation
+          operations requiring compliant procurement.
+        </p>
+      </div>
+
+      <div class="cap-cell">
+        <span class="cap-ghost">5</span>
+        <div class="cap-tag">Procurement</div>
+        <div class="cap-name">Simplified Acquisition</div>
+        <p class="cap-desc">
+          Positioned for micro-purchase and simplified acquisition threshold
+          awards. Rapid response to agency purchase requests with full
+          documentation support.
+        </p>
+      </div>
+
+      <div class="cap-cell">
+        <span class="cap-ghost">6</span>
+        <div class="cap-tag">Logistics</div>
+        <div class="cap-name">Direct Delivery &amp; Fulfillment</div>
+        <p class="cap-desc">
+          Coordinated fulfillment to agency delivery points, FOB destination
+          capable, with order tracking and consolidated invoicing to match
+          agency acquisition workflows.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── 02 Target Agencies ─────────────────────────────────────── -->
+  <section id="agencies">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <h2 class="section-title">Target Agencies</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="agencies-layout">
+      <div class="agencies-intro">
+        <span class="agencies-intro-label">Primary Focus</span>
+        <p>
+          SUM EHS LLC is positioned to serve federal civilian and defense agencies
+          with active environmental, health, and safety procurement needs.
+        </p>
+        <p>
+          Priority pursuit targets agencies with established EHS supply patterns,
+          active facility operations, and simplified acquisition authority at the
+          contracting officer level.
+        </p>
+      </div>
+
+      <div class="agency-list">
+
+        <div class="agency-row">
+          <div class="agency-acronym">DoD / Army</div>
+          <div class="agency-name">Department of the Army</div>
+          <div class="agency-type">Defense</div>
+        </div>
+
+        <div class="agency-row">
+          <div class="agency-acronym">DoD / Navy</div>
+          <div class="agency-name">Department of the Navy</div>
+          <div class="agency-type">Defense</div>
+        </div>
+
+        <div class="agency-row">
+          <div class="agency-acronym">USAF</div>
+          <div class="agency-name">Department of the Air Force</div>
+          <div class="agency-type">Defense</div>
+        </div>
+
+        <div class="agency-row">
+          <div class="agency-acronym">VA</div>
+          <div class="agency-name">Dept. of Veterans Affairs</div>
+          <div class="agency-type">Civilian</div>
+        </div>
+
+        <div class="agency-row">
+          <div class="agency-acronym">EPA</div>
+          <div class="agency-name">Environmental Protection Agency</div>
+          <div class="agency-type">Civilian</div>
+        </div>
+
+        <div class="agency-row">
+          <div class="agency-acronym">DOE</div>
+          <div class="agency-name">Department of Energy</div>
+          <div class="agency-type">Civilian</div>
+        </div>
+
+        <div class="agency-row">
+          <div class="agency-acronym">DHS</div>
+          <div class="agency-name">Dept. of Homeland Security</div>
+          <div class="agency-type">Defense / Civilian</div>
+        </div>
+
+        <div class="agency-row">
+          <div class="agency-acronym">GSA</div>
+          <div class="agency-name">General Services Administration</div>
+          <div class="agency-type">Civilian</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 03 Credentials ─────────────────────────────────────────── -->
+  <section id="credentials">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <h2 class="section-title">Credentials</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <table class="cred-table">
+      <thead>
+        <tr>
+          <th>Field</th>
+          <th>Value</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cred-field">Entity Name</td>
+          <td class="cred-value">SUM EHS LLC</td>
+          <td class="cred-note">Legal entity registered in the Commonwealth of Kentucky</td>
+        </tr>
+        <tr>
+          <td class="cred-field">UEI</td>
+          <td class="cred-value highlight">N15KZXQ48AD3</td>
+          <td class="cred-note">Unique Entity Identifier — SAM.gov</td>
+        </tr>
+        <tr>
+          <td class="cred-field">SAM Status</td>
+          <td class="cred-value">
+            Active
+            <span class="cred-badge">Live</span>
+          </td>
+          <td class="cred-note">System for Award Management registration active and current</td>
+        </tr>
+        <tr>
+          <td class="cred-field">Entity Type</td>
+          <td class="cred-value">Limited Liability Company</td>
+          <td class="cred-note">Domestic LLC — sole member managed</td>
+        </tr>
+        <tr>
+          <td class="cred-field">Business Type</td>
+          <td class="cred-value">For-Profit Organization</td>
+          <td class="cred-note">Small Business eligible under applicable NAICS codes</td>
+        </tr>
+        <tr>
+          <td class="cred-field">State of Formation</td>
+          <td class="cred-value">Kentucky</td>
+          <td class="cred-note">—</td>
+        </tr>
+        <tr>
+          <td class="cred-field">Primary NAICS</td>
+          <td class="cred-value highlight">561990</td>
+          <td class="cred-note">All Other Support Services</td>
+        </tr>
+        <tr>
+          <td class="cred-field">Procurement Type</td>
+          <td class="cred-value">Simplified Acquisition Eligible</td>
+          <td class="cred-note">Micro-purchase through SAT thresholds</td>
+        </tr>
+        <tr>
+          <td class="cred-field">Differentiator</td>
+          <td class="cred-value">EHS Domain Expertise</td>
+          <td class="cred-note">Practitioner-founded — deep regulatory and field knowledge</td>
+        </tr>
+        <tr>
+          <td class="cred-field">Website</td>
+          <td class="cred-value highlight">sumehs.com</td>
+          <td class="cred-note">Primary commercial presence</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ── 04 Contact ─────────────────────────────────────────────── -->
+  <section id="contact">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <h2 class="section-title">Contact</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="contact-layout">
+      <div>
+        <p class="contact-statement">
+          Ready to support your<br />
+          <em>next procurement cycle.</em>
+        </p>
+        <p class="contact-sub">
+          SUM EHS LLC responds to capability requests, RFIs, and purchase
+          requests. Reach out directly — no gatekeepers.
+        </p>
+      </div>
+
+      <div>
+        <table class="contact-table">
+          <tbody>
+            <tr>
+              <td>Email</td>
+              <td><a href="mailto:luke@sumehs.com">luke@sumehs.com</a></td>
+            </tr>
+            <tr>
+              <td>Phone</td>
+              <td><a href="tel:+18594442709">859.444.2709</a></td>
+            </tr>
+            <tr>
+              <td>UEI</td>
+              <td>N15KZXQ48AD3</td>
+            </tr>
+            <tr>
+              <td>SAM</td>
+              <td>Active &amp; Current</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────────── -->
+  <footer>
+    <span class="footer-copy">&copy; 2026 SUM EHS LLC. All rights reserved.</span>
+    <span class="footer-mark">sumehs.com</span>
+  </footer>
+
+  <script>
+    // ── Custom Cursor ──────────────────────────────────────────────
+    const dot  = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0;
+    let rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX;
+      my = e.clientY;
+      dot.style.left = mx + 'px';
+      dot.style.top  = my + 'px';
+    });
+
+    (function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(animateRing);
+    })();
+
+    // ── Scroll-based nav highlight ─────────────────────────────────
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => {
+            a.style.color = a.getAttribute('href') === '#' + entry.target.id
+              ? 'var(--amber)'
+              : '';
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
